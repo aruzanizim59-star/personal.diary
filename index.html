@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новая Я ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #e8c4c4;
+  --blush: #f5e6e6;
+  --cream: #fdf6f0;
+  --milk: #fefaf7;
+  --burgundy: #8b3a3a;
+  --deep-rose: #c47474;
+  --soft-brown: #a0746a;
+  --text-dark: #3d2b2b;
+  --text-mid: #6b4a4a;
+  --text-light: #9a7070;
+  --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: var(--milk);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  font-weight: 300;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(253,246,240,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,196,196,0.3);
+  padding: 0 2rem;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--burgundy);
+  font-style: italic;
+}
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-light); text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--burgundy); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--burgundy); transition: 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; top: 64px; left: 0; right: 0;
+  background: var(--cream); z-index: 99;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--rose);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a { display: block; padding: 0.7rem 0; color: var(--text-mid); text-decoration: none; font-size: 0.9rem; border-bottom: 1px solid rgba(232,196,196,0.2); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #fdf0f0 0%, #fdf6f0 40%, #f5ebe8 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 6rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-deco {
+  position: absolute; border-radius: 50%;
+  pointer-events: none; opacity: 0.18;
+}
+.deco1 { width: 500px; height: 500px; background: radial-gradient(circle, #e8c4c4, transparent); top: -100px; right: -120px; animation: floatA 9s ease-in-out infinite; }
+.deco2 { width: 350px; height: 350px; background: radial-gradient(circle, #c47474, transparent); bottom: -80px; left: -80px; animation: floatB 12s ease-in-out infinite; }
+.deco3 { width: 200px; height: 200px; background: radial-gradient(circle, #8b3a3a, transparent); top: 30%; left: 5%; animation: floatA 7s ease-in-out infinite 2s; opacity: 0.1; }
+@keyframes floatA { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-30px) scale(1.05)} }
+@keyframes floatB { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-20px,25px) scale(1.08)} }
+
+.petals { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; }
+.petal {
+  position: absolute; font-size: 1.2rem; opacity: 0;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(-60px) rotate(0deg); opacity: 0.6; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.hero-tag {
+  font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--deep-rose); margin-bottom: 1.5rem;
+  animation: fadeUp 1s ease both;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--burgundy); line-height: 1.05;
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero-title em { font-style: italic; color: var(--deep-rose); }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--text-mid); margin-top: 1.2rem;
+  font-style: italic; letter-spacing: 0.04em;
+  animation: fadeUp 1s ease 0.4s both;
+}
+.hero-divider {
+  width: 60px; height: 1px; background: var(--deep-rose);
+  margin: 2.5rem auto; opacity: 0.5;
+  animation: fadeUp 1s ease 0.6s both;
+}
+
+/* Quote Rotator */
+.quotes-wrap { position: relative; min-height: 80px; width: 100%; max-width: 700px; margin: 0 auto; animation: fadeUp 1s ease 0.8s both; }
+.quote-item {
+  position: absolute; width: 100%; opacity: 0;
+  transition: opacity 0.8s ease;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: var(--text-mid); font-style: italic; line-height: 1.6;
+}
+.quote-item.active { opacity: 1; position: relative; }
+
+.scroll-hint {
+  position: absolute; bottom: 2.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: fadeUp 1s ease 1.2s both;
+}
+.scroll-hint span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); }
+.scroll-arrow { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--deep-rose), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.2)} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTIONS ── */
+section { padding: 7rem 2rem; position: relative; }
+.container { max-width: 900px; margin: 0 auto; }
+.section-label {
+  font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--deep-rose); margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--burgundy); line-height: 1.2; margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; }
+.prose {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  color: var(--text-mid); line-height: 1.85;
+}
+.prose p { margin-bottom: 1rem; }
+.ornament {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-style: italic; color: var(--burgundy);
+  border-left: 2px solid var(--rose);
+  padding: 1rem 1.5rem; margin: 2.5rem 0;
+  background: rgba(232,196,196,0.12);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Alternating BG */
+.bg-blush { background: var(--blush); }
+.bg-cream  { background: var(--cream); }
+.bg-rose   { background: linear-gradient(135deg, #f9eded 0%, #fdf6f0 100%); }
+
+/* Section decoration line */
+.section-line {
+  width: 40px; height: 2px; background: var(--rose); margin-bottom: 2rem;
+}
+
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid; gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin-top: 2.5rem;
+}
+.card {
+  background: var(--white); border-radius: 16px;
+  padding: 1.8rem 1.5rem;
+  border: 1px solid rgba(232,196,196,0.4);
+  box-shadow: 0 4px 24px rgba(139,58,58,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(139,58,58,0.1); }
+.card-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+.card-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--text-mid); line-height: 1.6; font-style: italic;
+}
+
+/* ── AFFIRMATIONS ── */
+#affirmations { background: linear-gradient(160deg, #f5ebe8 0%, #fdf0f0 100%); }
+.aff-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  margin-top: 2.5rem;
+}
+.aff-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232,196,196,0.5);
+  border-radius: 14px;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.98rem; color: var(--text-dark);
+  font-style: italic; line-height: 1.5;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.aff-card:hover {
+  background: var(--burgundy); color: var(--white);
+  border-color: var(--burgundy);
+  transform: scale(1.03);
+}
+.aff-num {
+  display: block; font-size: 0.65rem; letter-spacing: 0.15em;
+  color: var(--deep-rose); margin-bottom: 0.5rem;
+  font-style: normal; font-family: 'Lato', sans-serif;
+  transition: color 0.3s;
+}
+.aff-card:hover .aff-num { color: rgba(255,255,255,0.6); }
+
+/* ── HABITS ── */
+.habits-list {
+  display: grid; gap: 0.9rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+  margin-top: 2rem;
+}
+.habit-item {
+  display: flex; align-items: center; gap: 0.9rem;
+  background: var(--white); border-radius: 12px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(232,196,196,0.3);
+  transition: transform 0.3s;
+}
+.habit-item:hover { transform: translateX(4px); }
+.habit-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--deep-rose); flex-shrink: 0; }
+.habit-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text-mid); }
+
+/* ── LIFE SECTION ── */
+.life-grid {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+  margin-top: 2rem;
+}
+.life-item {
+  aspect-ratio: 1; border-radius: 20px;
+  background: linear-gradient(135deg, var(--rose), var(--blush));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; text-align: center; padding: 1rem;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 4px 20px rgba(139,58,58,0.08);
+  transition: all 0.3s;
+}
+.life-item:hover { transform: scale(1.04) rotate(1deg); background: linear-gradient(135deg, var(--deep-rose), var(--rose)); }
+.life-item:hover .life-text { color: var(--white); }
+.life-emoji { font-size: 1.8rem; }
+.life-text { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--text-dark); font-style: italic; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--burgundy);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.footer-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--rose); font-style: italic; line-height: 1.5;
+}
+.footer-sub { font-size: 0.75rem; color: rgba(232,196,196,0.5); margin-top: 1.5rem; letter-spacing: 0.15em; }
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 5rem 1.5rem; }
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .aff-grid { grid-template-columns: 1fr 1fr; }
+  .life-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width: 480px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .aff-grid { grid-template-columns: 1fr; }
+  .life-grid { grid-template-columns: repeat(2,1fr); }
+  .habits-list { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Новая Я ✨</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Главная</a></li>
+      <li><a href="#psycho">Психология</a></li>
+      <li><a href="#healing">Исцеление</a></li>
+      <li><a href="#peace">Спокойствие</a></li>
+      <li><a href="#independence">Независимость</a></li>
+      <li><a href="#wealth">Богатство</a></li>
+      <li><a href="#speech">Речь</a></li>
+      <li><a href="#life">Жизнь</a></li>
+      <li><a href="#habits">Привычки</a></li>
+      <li><a href="#affirmations">Аффирмации</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">🌷 Главная</a>
+  <a href="#psycho" onclick="closeMenu()">🧠 Психология</a>
+  <a href="#healing" onclick="closeMenu()">🤍 Исцеление</a>
+  <a href="#peace" onclick="closeMenu()">🌿 Спокойствие</a>
+  <a href="#independence" onclick="closeMenu()">💎 Независимость</a>
+  <a href="#wealth" onclick="closeMenu()">💰 Богатство</a>
+  <a href="#speech" onclick="closeMenu()">📚 Речь и мышление</a>
+  <a href="#life" onclick="closeMenu()">🌎 Жизнь для себя</a>
+  <a href="#habits" onclick="closeMenu()">🌸 Привычки</a>
+  <a href="#affirmations" onclick="closeMenu()">✨ Аффирмации</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="petals" id="petals"></div>
+  <div class="hero-deco deco1"></div>
+  <div class="hero-deco deco2"></div>
+  <div class="hero-deco deco3"></div>
+
+  <div class="hero-tag">✦ Личная книга новой жизни ✦</div>
+  <h1 class="hero-title">Новая <em>Я</em></h1>
+  <p class="hero-sub">Я не ищу себя. Я создаю себя.</p>
+  <div class="hero-divider"></div>
+
+  <div class="quotes-wrap" id="quotesWrap">
+    <div class="quote-item active">«Тебе страшно, но ты уже идешь вперед.»</div>
+    <div class="quote-item">«Уверенность — это мышца, а не озарение.»</div>
+    <div class="quote-item">«Я не обязана быть идеальной, чтобы быть достойной любви, успеха и счастья.»</div>
+    <div class="quote-item">«Я создаю себя каждый день.»</div>
+    <div class="quote-item">«Я могу быть одновременно мягкой и сильной.»</div>
+    <div class="quote-item">«Хороший человек — это не тот, у кого нет границ, а тот, кто умеет оставаться человечным, не предавая себя.»</div>
+    <div class="quote-item">«Я справлюсь даже с тем, чего пока боюсь.»</div>
+    <div class="quote-item">«Тревога — это не опасность, а непривычность.»</div>
+    <div class="quote-item">«Начни просто верить, что все будет хорошо, и постепенно жизнь начнет подтверждать эту веру.»</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>листай вниз</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PSYCHO -->
+<section id="psycho" class="bg-cream">
+  <div class="container">
+    <p class="section-label reveal">🧠 Глава первая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Психокибернетика<br><em>Максвелла Мольца</em></h2>
+    <div class="prose reveal">
+      <p>Ты не зафиксирована. Мозг — это живая система, способная меняться в любом возрасте. Это не метафора, это нейронаука.</p>
+      <p>Каждый раз, когда ты думаешь по-новому, действуешь по-новому или просто представляешь себя иначе — ты буквально прокладываешь новые пути в мозге. Повторение — это строительство.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card reveal reveal-delay-1"><div class="card-icon">🔁</div><div class="card-text">Мозг можно перепрограммировать через повторение новых мыслей и действий</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🪞</div><div class="card-text">Человек живет согласно образу себя — измени образ, изменится жизнь</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">💪</div><div class="card-text">Уверенность — это навык, который тренируется, а не дар судьбы</div></div>
+      <div class="card reveal reveal-delay-1"><div class="card-icon">🌱</div><div class="card-text">Ошибки не делают тебя плохой. Они дают информацию для роста</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">💭</div><div class="card-text">Воображение влияет на поведение так же сильно, как реальный опыт</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">✨</div><div class="card-text">Самооценка важнее совершенства. Ты не обязана быть идеальной</div></div>
+    </div>
+    <div class="ornament reveal">«Ты становишься тем человеком, которого ежедневно представляешь и тренируешь внутри себя.»</div>
+  </div>
+</section>
+
+<!-- HEALING -->
+<section id="healing" class="bg-rose">
+  <div class="container">
+    <p class="section-label reveal">🤍 Глава вторая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Исцеление<br><em>после боли</em></h2>
+    <div class="cards-grid">
+      <div class="card reveal reveal-delay-1"><div class="card-icon">🌊</div><div class="card-text">Ты уже проходила через боль и выживала. Значит, знаешь, как это делается.</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🧩</div><div class="card-text">Не другие люди собрали тебя по кусочкам. Ты собирала себя сама — и это сила.</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">🔥</div><div class="card-text">Если ты пережила это, значит внутри тебя уже есть стержень.</div></div>
+      <div class="card reveal reveal-delay-1"><div class="card-icon">💫</div><div class="card-text">Тебе не нужен другой человек, чтобы стать счастливой. Счастье — это навык, а не награда.</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🌸</div><div class="card-text">Любовь прекрасна, но твоя жизнь не должна зависеть от её присутствия или отсутствия.</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">🦋</div><div class="card-text">Ты можешь быть счастливой и свободной сама. Уже сейчас. Уже здесь.</div></div>
+    </div>
+    <div class="ornament reveal">«Ты сильнее, чем думаешь. И глубже, чем кажешься.»</div>
+  </div>
+</section>
+
+<!-- PEACE -->
+<section id="peace" class="bg-cream">
+  <div class="container">
+    <p class="section-label reveal">🌿 Глава третья</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Спокойствие<br><em>души</em></h2>
+    <div class="prose reveal">
+      <p>Контролировать всё — утопия. Принятие — не слабость, а высшая форма мудрости. Ты можешь планировать, стараться, делать шаги. Но исход — за пределами твоей власти, и это нормально.</p>
+      <p>Жить в настоящем — значит не тащить с собой каждый страх о будущем и каждую боль из прошлого. Ты здесь. Ты дышишь. Этого достаточно для начала.</p>
+      <p>Умение отпускать — это не безразличие. Это доверие. Доверие себе, жизни, Богу — называй как хочешь. Гибкость — не слабость плана, а мудрость пути.</p>
+    </div>
+    <div class="ornament reveal">«Делай все, что можешь, а остальное доверь Богу.»</div>
+    <div class="ornament reveal">«Не все в жизни нужно контролировать. Иногда нужно просто жить.»</div>
+    <div class="ornament reveal">«Течение реки не всегда видно, но оно все равно несет тебя вперед.»</div>
+  </div>
+</section>
+
+<!-- INDEPENDENCE -->
+<section id="independence" class="bg-blush">
+  <div class="container">
+    <p class="section-label reveal">💎 Глава четвертая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Независимость<br><em>и свобода</em></h2>
+    <div class="prose reveal">
+      <p>Мнение других — это информация. Не больше. Ты не обязана строить свою жизнь вокруг чужих ожиданий.</p>
+      <p>Постоянно искать подтверждения снаружи — значит отдавать власть над собой другим. Но ты сама знаешь себе цену — и она не обсуждается.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card reveal reveal-delay-1"><div class="card-icon">🪞</div><div class="card-text">Принимать себя — значит перестать ждать разрешения быть собой</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🚪</div><div class="card-text">Быть неудобной — это нормально. Границы защищают, а не отталкивают</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">🦁</div><div class="card-text">Быть доброй, но не жертвенной. Это тонкая и важная разница</div></div>
+      <div class="card reveal reveal-delay-1"><div class="card-icon">🧭</div><div class="card-text">Не быть наивной — значит видеть людей реальными, а не идеальными</div></div>
+    </div>
+    <div class="ornament reveal">«Чужое мнение — это информация, а не приговор.»</div>
+  </div>
+</section>
+
+<!-- WEALTH -->
+<section id="wealth" class="bg-rose">
+  <div class="container">
+    <p class="section-label reveal">💰 Глава пятая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Богатое<br><em>мышление</em></h2>
+    <div class="prose reveal">
+      <p>Деньги — это не удача и не везение. Это результат терпения, дисциплины и умения создавать ценность. Богатство строится годами, не ночами.</p>
+      <p>Навыки — твой самый надёжный актив. Вкладывай в себя: читай, учись, развивайся. Инвестируй в знания раньше, чем в вещи. Долгий путь — это нормальный путь.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card reveal reveal-delay-1"><div class="card-icon">⏳</div><div class="card-text">Терпение — это инвестиция в себя. Результаты приходят тем, кто остаётся</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🎯</div><div class="card-text">Дисциплина — это любовь к своему будущему «я»</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">📈</div><div class="card-text">Инвестиции в знания и навыки дают самую высокую доходность</div></div>
+      <div class="card reveal reveal-delay-1"><div class="card-icon">🌿</div><div class="card-text">Отдых — не слабость, а часть пути. Без восстановления нет роста</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🏗️</div><div class="card-text">Богатство — следствие ценности, которую ты создаешь в мире</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">🐢</div><div class="card-text">Не обязательно бежать. Главное — не останавливаться</div></div>
+    </div>
+    <div class="ornament reveal">«Большие результаты строятся маленькими действиями.»</div>
+  </div>
+</section>
+
+<!-- SPEECH -->
+<section id="speech" class="bg-cream">
+  <div class="container">
+    <p class="section-label reveal">📚 Глава шестая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Красивое мышление<br><em>и речь</em></h2>
+    <div class="prose reveal">
+      <p>Слова — это не просто слова. Это отражение внутреннего мира. Чем богаче словарный запас, тем точнее ты понимаешь себя и выражаешь другим.</p>
+      <p>Читай качественную художественную литературу. Изучай психологию и философию. Слушай глубокие интервью. Развивай не только знания, но и лёгкость — умение шутить, не напрягать, быть приятной в разговоре.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card reveal reveal-delay-1"><div class="card-icon">📖</div><div class="card-text">Художественная литература развивает эмпатию, образность и красоту мышления</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">🧬</div><div class="card-text">Психология помогает понять себя и не теряться в людях</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">🎙️</div><div class="card-text">Интервью с интересными людьми — бесплатный доступ к чужому опыту</div></div>
+      <div class="card reveal reveal-delay-1"><div class="card-icon">😄</div><div class="card-text">Умение шутить и быть лёгкой — такой же навык, как и серьёзность</div></div>
+      <div class="card reveal reveal-delay-2"><div class="card-icon">💬</div><div class="card-text">Харизма — это внимательность к другому человеку и искренний интерес</div></div>
+      <div class="card reveal reveal-delay-3"><div class="card-icon">🔤</div><div class="card-text">Расширяй словарный запас. Точное слово — это точное понимание</div></div>
+    </div>
+    <div class="ornament reveal">«Будь умной, но не тяжелой. Глубина не должна делать человека скучным.»</div>
+    <div class="ornament reveal">«Интеллигентность и легкость могут жить вместе.»</div>
+  </div>
+</section>
+
+<!-- LIFE -->
+<section id="life" class="bg-blush">
+  <div class="container">
+    <p class="section-label reveal">🌎 Глава седьмая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Жизнь<br><em>для себя</em></h2>
+    <div class="prose reveal">
+      <p>Жизнь дана не только для выживания, но и для впечатлений. Ты заслуживаешь красивых воспоминаний, новых эмоций, уюта и радости.</p>
+    </div>
+    <div class="life-grid">
+      <div class="life-item reveal reveal-delay-1"><div class="life-emoji">✈️</div><div class="life-text">Путешествия</div></div>
+      <div class="life-item reveal reveal-delay-2"><div class="life-emoji">🌅</div><div class="life-text">Новые эмоции</div></div>
+      <div class="life-item reveal reveal-delay-3"><div class="life-emoji">💫</div><div class="life-text">Гештальты закрыты</div></div>
+      <div class="life-item reveal reveal-delay-1"><div class="life-emoji">🏠</div><div class="life-text">Ремонт дома</div></div>
+      <div class="life-item reveal reveal-delay-2"><div class="life-emoji">🚗</div><div class="life-text">Машина</div></div>
+      <div class="life-item reveal reveal-delay-3"><div class="life-emoji">📱</div><div class="life-text">Айфон</div></div>
+      <div class="life-item reveal reveal-delay-1"><div class="life-emoji">📞</div><div class="life-text">Звонок маме</div></div>
+      <div class="life-item reveal reveal-delay-2"><div class="life-emoji">🎓</div><div class="life-text">Магистратура сестры</div></div>
+      <div class="life-item reveal reveal-delay-3"><div class="life-emoji">📸</div><div class="life-text">Красивые фото</div></div>
+      <div class="life-item reveal reveal-delay-1"><div class="life-emoji">🕯️</div><div class="life-text">Уютная жизнь</div></div>
+      <div class="life-item reveal reveal-delay-2"><div class="life-emoji">☕</div><div class="life-text">Красивые воспоминания</div></div>
+      <div class="life-item reveal reveal-delay-3"><div class="life-emoji">🌸</div><div class="life-text">Счастье сейчас</div></div>
+    </div>
+    <div class="ornament reveal">«Жизнь дана не только для выживания, но и для впечатлений.»</div>
+  </div>
+</section>
+
+<!-- HABITS -->
+<section id="habits" class="bg-rose">
+  <div class="container">
+    <p class="section-label reveal">🌸 Глава восьмая</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">Привычки<br><em>новой личности</em></h2>
+    <div class="prose reveal"><p>Каждый день — это архитектура новой себя. Маленькие ритуалы складываются в характер.</p></div>
+    <div class="habits-list">
+      <div class="habit-item reveal reveal-delay-1"><div class="habit-dot"></div><div class="habit-text">📚 Чтение каждый день</div></div>
+      <div class="habit-item reveal reveal-delay-2"><div class="habit-dot"></div><div class="habit-text">🚶 Прогулки на свежем воздухе</div></div>
+      <div class="habit-item reveal reveal-delay-3"><div class="habit-dot"></div><div class="habit-text">🏃 Спорт и движение</div></div>
+      <div class="habit-item reveal reveal-delay-1"><div class="habit-dot"></div><div class="habit-text">🧴 Уход за собой</div></div>
+      <div class="habit-item reveal reveal-delay-2"><div class="habit-dot"></div><div class="habit-text">🙏 Практика благодарности</div></div>
+      <div class="habit-item reveal reveal-delay-3"><div class="habit-dot"></div><div class="habit-text">😴 Качественный сон</div></div>
+      <div class="habit-item reveal reveal-delay-1"><div class="habit-dot"></div><div class="habit-text">🎯 Дисциплина и режим</div></div>
+      <div class="habit-item reveal reveal-delay-2"><div class="habit-dot"></div><div class="habit-text">🛁 Осознанный отдых</div></div>
+      <div class="habit-item reveal reveal-delay-3"><div class="habit-dot"></div><div class="habit-text">🌱 Постоянное развитие</div></div>
+      <div class="habit-item reveal reveal-delay-1"><div class="habit-dot"></div><div class="habit-text">💰 Финансовая грамотность</div></div>
+      <div class="habit-item reveal reveal-delay-2"><div class="habit-dot"></div><div class="habit-text">🗺️ Новые впечатления</div></div>
+      <div class="habit-item reveal reveal-delay-3"><div class="habit-dot"></div><div class="habit-text">✍️ Рефлексия и дневник</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFIRMATIONS -->
+<section id="affirmations">
+  <div class="container">
+    <p class="section-label reveal">✨ Финал</p>
+    <div class="section-line reveal"></div>
+    <h2 class="section-title reveal">100 сильных<br><em>аффирмаций</em></h2>
+    <div class="prose reveal"><p>Возвращайся сюда каждый день. Читай. Повторяй. Верь.</p></div>
+    <div class="aff-grid" id="affGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-quote">«Ты не опоздала. Ты не сломана.<br>Ты просто растешь. 🌷»</div>
+  <p class="footer-sub">Новая Я · Личная книга новой жизни · ✨</p>
+</footer>
+
+<script>
+// ── AFFIRMATIONS DATA ──
+const affirmations = [
+  "Я не потеряла себя. Я создаю себя.",
+  "Уверенность — это навык.",
+  "Я могу бояться и всё равно действовать.",
+  "Я достойна хорошей жизни.",
+  "Мне не нужно быть идеальной.",
+  "Я разрешаю себе отдыхать.",
+  "Я перестаю обвинять себя во всём.",
+  "Я доверяю жизни.",
+  "Со мной всё в порядке.",
+  "Я справлюсь.",
+  "Я становлюсь сильнее каждый день.",
+  "Я выбираю себя.",
+  "Я могу быть счастливой уже сейчас.",
+  "Я верю в своё будущее.",
+  "Моя ценность не зависит от чужого мнения.",
+  "Я могу идти медленно.",
+  "Я имею право ошибаться.",
+  "Мой путь уникален.",
+  "Я заслуживаю изобилия.",
+  "Всё обязательно будет хорошо.",
+  "Я привлекаю то, что мне нужно.",
+  "Мой разум спокоен и ясен.",
+  "Я освобождаюсь от старых ограничений.",
+  "Я достаточно. Я уже достаточно.",
+  "Каждый день я становлюсь лучше.",
+  "Я принимаю себя полностью.",
+  "У меня есть всё, что нужно для роста.",
+  "Я достойна любви и уважения.",
+  "Я открыта новым возможностям.",
+  "Мои чувства важны.",
+  "Я слушаю себя и доверяю себе.",
+  "Я создаю жизнь, которую хочу.",
+  "Я отпускаю то, что меня тяготит.",
+  "Я в безопасности.",
+  "Мир добр ко мне.",
+  "Я умею любить и быть любимой.",
+  "Я независима и свободна.",
+  "Мои границы — это моя сила.",
+  "Я говорю «нет» с лёгкостью и добротой.",
+  "Я достойна уважения.",
+  "Я иду своим темпом, и это правильно.",
+  "Деньги приходят ко мне легко и регулярно.",
+  "Я умею создавать ценность.",
+  "Мой труд вознаграждается.",
+  "Я финансово грамотна и мудра.",
+  "Я инвестирую в себя каждый день.",
+  "Моё будущее — это результат сегодняшних действий.",
+  "Я дисциплинирована с любовью к себе.",
+  "Я отдыхаю без чувства вины.",
+  "Я умею наслаждаться настоящим.",
+  "Моя жизнь полна красоты.",
+  "Я благодарна за всё, что у меня есть.",
+  "Я замечаю маленькие радости.",
+  "Моё тело — мой дом, я забочусь о нём.",
+  "Я сплю спокойно и просыпаюсь бодрой.",
+  "Я питаю себя тем, что даёт силы.",
+  "Мой разум открыт знаниям.",
+  "Я читаю и расту.",
+  "Я умею слушать и слышать.",
+  "Моя речь красива и точна.",
+  "Я интересная собеседница.",
+  "Я умею быть лёгкой.",
+  "Мой юмор искренний и добрый.",
+  "Я притягиваю хороших людей.",
+  "Мои отношения строятся на уважении.",
+  "Я не боюсь говорить правду мягко.",
+  "Я умею прощать — себя и других.",
+  "Прошлое не определяет моё будущее.",
+  "Каждый опыт делает меня мудрее.",
+  "Я принимаю несовершенство жизни.",
+  "Я гибкая и стойкая одновременно.",
+  "Внутри меня есть покой.",
+  "Я умею дышать и замедляться.",
+  "Тревога уходит, когда я дышу глубоко.",
+  "Я в мире с собой.",
+  "Я прощаю себя за прошлые ошибки.",
+  "Я разрешаю себе не знать всего.",
+  "Незнание — это начало знания.",
+  "Я смелая, даже когда боюсь.",
+  "Я действую несмотря на страх.",
+  "Каждый шаг вперёд — это победа.",
+  "Я горжусь тем, как далеко я прошла.",
+  "Я помню о своих маленьких победах.",
+  "Я заслуживаю путешествий и впечатлений.",
+  "Жизнь прекрасна, и я это чувствую.",
+  "Я создаю уют вокруг себя.",
+  "Мой дом отражает мой внутренний мир.",
+  "Я окружаю себя красотой.",
+  "Я способна достичь своих целей.",
+  "Мои мечты — это мои ориентиры.",
+  "Я верю в силу маленьких шагов.",
+  "Я не сравниваю себя с другими.",
+  "Мой путь — только мой.",
+  "Я уникальна, и это моя сила.",
+  "Я расцветаю в своё время.",
+  "Я доверяю процессу.",
+  "Всё идёт так, как должно идти.",
+  "Я — автор своей жизни.",
+  "Я пишу новую главу прямо сейчас.",
+  "Я — новая я. Каждый день."
+];
+
+// Render affirmations
+const grid = document.getElementById('affGrid');
+affirmations.forEach((text, i) => {
+  const card = document.createElement('div');
+  card.className = 'aff-card reveal';
+  card.innerHTML = `<span class="aff-num">${String(i+1).padStart(2,'0')}</span>${text}`;
+  grid.appendChild(card);
+});
+
+// ── QUOTE ROTATOR ──
+const quotes = document.querySelectorAll('.quote-item');
+let current = 0;
+setInterval(() => {
+  quotes[current].classList.remove('active');
+  current = (current + 1) % quotes.length;
+  quotes[current].classList.add('active');
+}, 4000);
+
+// ── PETALS ──
+const petalContainer = document.getElementById('petals');
+const petalEmojis = ['🌸','🌷','✿','❀','⋆'];
+for (let i = 0; i < 14; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 10) + 's';
+  p.style.animationDelay = (Math.random() * 12) + 's';
+  p.style.fontSize = (0.8 + Math.random() * 1) + 'rem';
+  petalContainer.appendChild(p);
+}
+
+// ── REVEAL ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+</script>
+</body>
+</html>
